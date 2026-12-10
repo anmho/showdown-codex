@@ -1,0 +1,36 @@
+[build-system]
+requires = ["hatchling>=1.26"]
+build-backend = "hatchling.build"
+
+[project]
+name = "showdown-agent-lab"
+version = "0.1.0"
+description = "A learning harness for Gen 9 OU agents on Pokémon Showdown"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+  "poke-env>=0.17,<0.18",
+  "numpy>=2.0,<3",
+  "python-dotenv>=1.0,<2",
+]
+
+[project.optional-dependencies]
+rl = [
+  "gymnasium>=1.0,<2",
+  "stable-baselines3[extra]>=2.5,<3",
+  "torch>=2.5",
+]
+dev = ["ruff>=0.11,<1"]
+
+[project.scripts]
+showdown-agent = "pokemon_agent.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/pokemon_agent"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP"]

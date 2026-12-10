@@ -1,0 +1,11 @@
+.venv/
+.env
+__pycache__/
+*.py[cod]
+*.log
+data/
+models/
+replays/
+runs/
+wandb/
+.DS_Store
